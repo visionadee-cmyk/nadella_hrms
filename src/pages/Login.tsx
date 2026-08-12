@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { SignIn, Envelope, Lock } from '@phosphor-icons/react';
+import { Envelope, Lock } from '@phosphor-icons/react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
@@ -45,7 +45,7 @@ export const Login: React.FC = () => {
               className="w-20 h-20 object-contain mx-auto mb-4"
             />
             <div className="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4">
-              <LogIn className="w-8 h-8 text-primary-600" />
+              <Lock size={32} weight="regular" className="text-primary-600" />
             </div>
             <h1 className="text-3xl font-bold text-secondary-900">Nadella Council HRMS</h1>
             <p className="text-secondary-600 mt-2">Sign in to your account</p>
@@ -59,7 +59,7 @@ export const Login: React.FC = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              icon={<Mail className="w-5 h-5 text-secondary-400" />}
+              icon={<Envelope size={20} weight="regular" className="text-secondary-400" />}
             />
 
             <Input

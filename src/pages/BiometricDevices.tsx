@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { Fingerprint, WifiHigh, WifiSlash, ArrowClockwise, Plus, Pencil, Trash, Pulse } from '@phosphor-icons/react';
+import { Fingerprint, WifiHigh, WifiSlash, ArrowClockwise, Plus, Pencil, Trash, Pulse, Gear } from '@phosphor-icons/react';
 import { Button } from '../components/ui/Button';
 import { Card, CardHeader, CardContent } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
@@ -200,7 +200,7 @@ export const BiometricDevices = () => {
                 <p className="text-sm text-secondary-600">Maintenance</p>
                 <p className="text-3xl font-bold text-yellow-600">{devices.filter(d => d.status === 'maintenance').length}</p>
               </div>
-              <Settings className="w-6 h-6 text-yellow-600" />
+              <Gear size={24} weight="regular" className="text-yellow-600" />
             </div>
           </CardContent>
         </Card>
@@ -291,7 +291,7 @@ export const BiometricDevices = () => {
                     </div>
                     <div className="flex gap-2">
                       <Button size="sm" variant="secondary">
-                        <Activity className="w-4 h-4" />
+                        <Pulse size={16} weight="regular" />
                       </Button>
                       <Button size="sm" variant="secondary" onClick={() => handleEdit(device)}>
                         <Pencil size={16} weight="regular" />
@@ -357,7 +357,7 @@ export const BiometricDevices = () => {
                 <label className="block text-sm font-medium text-secondary-700 mb-1">Port *</label>
                 <Input
                   type="number"
-                  value={formData.port}
+                  value={formData.port?.toString() || ''}
                   onChange={(e) => setFormData({ ...formData, port: parseInt(e.target.value) })}
                   required
                 />

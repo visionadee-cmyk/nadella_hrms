@@ -219,7 +219,7 @@ export const returnAsset = async (assignmentId: string, returnCondition: string,
     // Update asset status back to available
     await updateCouncilAsset(assignment.assetId, {
       status: 'available',
-      currentAssignee: null,
+      currentAssignee: undefined,
     });
   } catch (error) {
     console.error('Error returning asset:', error);
@@ -267,7 +267,7 @@ export const deleteAssetAssignment = async (assignmentId: string): Promise<void>
     if (assignment.status === 'active') {
       await updateCouncilAsset(assignment.assetId, {
         status: 'available',
-        currentAssignee: null,
+        currentAssignee: undefined,
       });
     }
   } catch (error) {

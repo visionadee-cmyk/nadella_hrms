@@ -150,7 +150,7 @@ export const Payroll = () => {
                   <p className="text-2xl font-bold text-red-600">MVR {summary.totalDeductions.toLocaleString()}</p>
                 </div>
                 <div className="p-2 bg-red-100 rounded-lg">
-                  <AlertCircle className="w-5 h-5 text-red-600" />
+                  <WarningCircle size={20} weight="regular" className="text-red-600" />
                 </div>
               </div>
             </CardContent>

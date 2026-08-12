@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { Users, Plus, Trash, MagnifyingGlass, Envelope, Buildings } from '@phosphor-icons/react';
+import { Users, Plus, Trash, MagnifyingGlass, Envelope, Buildings, Pencil } from '@phosphor-icons/react';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { Card } from '../components/ui/Card';
@@ -329,7 +329,7 @@ export const UserManagement: React.FC = () => {
                   placeholder="e.g., IT, HR, Finance"
                   value={formData.department}
                   onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                  icon={<Building2 className="w-5 h-5" />}
+                  icon={<Buildings size={20} weight="regular" />}
                 />
 
                 <Input

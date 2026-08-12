@@ -198,7 +198,7 @@ export const Recruitment = () => {
             Candidates
           </Button>
           <Button variant="secondary">
-            <Calendar className="w-5 h-5 mr-2" />
+            <CalendarBlank size={20} weight="regular" className="mr-2" />
             Interviews
           </Button>
           <Button variant="secondary">
@@ -250,7 +250,7 @@ export const Recruitment = () => {
                   <p className="text-sm text-secondary-600">Interviews</p>
                   <p className="text-3xl font-bold text-secondary-900">{summary.interviews}</p>
                 </div>
-                <Calendar className="w-6 h-6 text-yellow-600" />
+                <CalendarBlank size={24} weight="regular" className="text-yellow-600" />
               </div>
             </CardContent>
           </Card>

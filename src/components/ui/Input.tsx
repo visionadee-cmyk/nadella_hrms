@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeSlash } from '@phosphor-icons/react';
 
 interface InputProps {
   label?: string;
   error?: string;
-  size?: 'sm' | 'md' | 'lg';
   icon?: React.ReactNode;
   showPasswordToggle?: boolean;
   disabled?: boolean;
@@ -14,12 +13,12 @@ interface InputProps {
   type?: string;
   className?: string;
   required?: boolean;
+  name?: string;
 }
 
 export const Input: React.FC<InputProps> = ({
   label,
   error,
-  size = 'md',
   icon,
   showPasswordToggle = false,
   disabled = false,
@@ -73,9 +72,9 @@ export const Input: React.FC<InputProps> = ({
             className="absolute inset-y-0 right-0 pr-3 flex items-center"
           >
             {showPassword ? (
-              <EyeOff className="w-5 h-5 text-secondary-400" />
+              <EyeSlash size={20} weight="regular" className="text-secondary-400" />
             ) : (
-              <Eye className="w-5 h-5 text-secondary-400" />
+              <Eye size={20} weight="regular" className="text-secondary-400" />
             )}
           </button>
         )}

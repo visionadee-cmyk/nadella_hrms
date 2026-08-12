@@ -140,7 +140,7 @@ export const Training = () => {
             Certificates
           </Button>
           <Button variant="secondary">
-            <DollarSign className="w-5 h-5 mr-2" />
+            <CurrencyDollar size={20} weight="regular" className="mr-2" />
             Budget
           </Button>
         </div>
@@ -155,7 +155,7 @@ export const Training = () => {
             {renderSummaryCard('Certifications', summary.certificatesCount, <Trophy className="w-6 h-6 text-yellow-600" />)}
             {renderSummaryCard('Attendance Records', attendanceRecords.length, <CalendarCheck className="w-6 h-6 text-secondary-600" />)}
             {renderSummaryCard('Assessments', assessments.length, <Flag className="w-6 h-6 text-secondary-600" />)}
-            {renderSummaryCard('Evaluations', evaluations.length, <DollarSign className="w-6 h-6 text-secondary-600" />)}
+            {renderSummaryCard('Evaluations', evaluations.length, <CurrencyDollar size={24} weight="regular" className="text-secondary-600" />)}
             {renderSummaryCard('Notifications', notifications.length, <BookOpen className="w-6 h-6 text-secondary-600" />)}
           </>
         ) : (

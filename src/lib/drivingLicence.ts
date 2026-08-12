@@ -179,7 +179,7 @@ export const getExpiringLicences = async (daysThreshold: number = 30): Promise<A
     const now = new Date();
     
     const allLicences = await getAllDrivingLicences();
-    const expiringLicences = [];
+    const expiringLicences: any[] = [];
     
     allLicences.forEach(({ employeeId, licence }) => {
       if (licence.expiryDate) {

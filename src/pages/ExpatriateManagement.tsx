@@ -288,7 +288,7 @@ export const ExpatriateManagement = () => {
                 placeholder="Search by passport or visa number..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                icon={<Search className="w-5 h-5" />}
+                icon={<MagnifyingGlass size={20} weight="regular" />}
               />
             </div>
             <div className="flex gap-2">
@@ -328,8 +328,8 @@ export const ExpatriateManagement = () => {
               {filteredExpatriates.map(({ employeeId, details }) => {
                 const visaDays = getDaysUntilExpiry(details.visaExpiryDate);
                 const permitDays = getDaysUntilExpiry(details.workPermitExpiryDate);
-                const visaStatus = getExpiryStatus(visaDays);
-                const permitStatus = getExpiryStatus(permitDays);
+                const visaStatus = getExpiryStatus(visaDays ?? undefined);
+                const permitStatus = getExpiryStatus(permitDays ?? undefined);
 
                 return (
                   <motion.div

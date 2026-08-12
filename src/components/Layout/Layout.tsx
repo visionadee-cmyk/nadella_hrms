@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Outlet, Link, useLocation } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   House, 
@@ -7,7 +7,6 @@ import {
   Calendar, 
   CurrencyDollar, 
   Clock, 
-  FileText, 
   Fingerprint, 
   Car, 
   Package, 

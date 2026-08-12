@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { Package, CheckCircle, Warning, Clock, MagnifyingGlass, Plus, Pencil, ArrowRight, CalendarBlank, User } from '@phosphor-icons/react';
+import { Package, CheckCircle, Clock, Plus, Pencil, ArrowRight, User, WarningCircle, MagnifyingGlass } from '@phosphor-icons/react';
 import { Button } from '../components/ui/Button';
 import { Card, CardHeader, CardContent } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
@@ -8,12 +8,10 @@ import {
   getCouncilAssets, 
   createCouncilAsset, 
   updateCouncilAsset, 
-  deleteCouncilAsset,
   getCouncilAssetsSummary,
   getAssetAssignments,
   assignAsset,
   returnAsset,
-  getEmployeeAssets,
   getOverdueAssignments
 } from '../lib/councilAssets';
 import type { CouncilAsset, AssetAssignment, AssetType } from '../types';
@@ -27,7 +25,6 @@ export const CouncilAssets = () => {
   const [showAssetModal, setShowAssetModal] = useState(false);
   const [showAssignmentModal, setShowAssignmentModal] = useState(false);
   const [selectedAsset, setSelectedAsset] = useState<CouncilAsset | null>(null);
-  const [selectedAssignment, setSelectedAssignment] = useState<AssetAssignment | null>(null);
   const [viewMode, setViewMode] = useState<'assets' | 'assignments'>('assets');
   const [searchTerm, setSearchTerm] = useState('');
   const [filterType, setFilterType] = useState<string>('all');
@@ -84,7 +81,7 @@ export const CouncilAssets = () => {
       if (selectedAsset) {
         await updateCouncilAsset(selectedAsset.id || '', assetFormData);
       } else {
-        await createCouncilAsset(assetFormData);
+        await createCouncilAsset({ ...assetFormData, status: 'available' });
       }
       setShowAssetModal(false);
       setAssetFormData({
@@ -108,7 +105,7 @@ export const CouncilAssets = () => {
   const handleAssignmentSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await assignAsset(assignmentFormData);
+      await assignAsset({ ...assignmentFormData, assignedBy: 'current-user' });
       setShowAssignmentModal(false);
       setAssignmentFormData({
         assetId: '',
@@ -147,17 +144,6 @@ export const CouncilAssets = () => {
       condition: asset.condition,
     });
     setShowAssetModal(true);
-  };
-
-  const handleDeleteAsset = async (assetId: string) => {
-    if (!confirm('Are you sure you want to delete this asset?')) return;
-    
-    try {
-      await deleteCouncilAsset(assetId);
-      loadData();
-    } catch (error) {
-      console.error('Error deleting asset:', error);
-    }
   };
 
   const handleAssignAsset = (asset: CouncilAsset) => {
@@ -274,7 +260,7 @@ export const CouncilAssets = () => {
                 <p className="text-sm text-secondary-600">Maintenance</p>
                 <p className="text-3xl font-bold text-yellow-600">{summary?.maintenanceAssets || 0}</p>
               </div>
-              <AlertTriangle className="w-6 h-6 text-yellow-600" />
+              <WarningCircle size={24} weight="regular" className="text-yellow-600" />
             </div>
           </CardContent>
         </Card>
@@ -336,7 +322,7 @@ export const CouncilAssets = () => {
                 placeholder={viewMode === 'assets' ? 'Search by asset name or code...' : 'Search by employee name...'}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                icon={<Search className="w-5 h-5" />}
+                icon={<MagnifyingGlass size={20} weight="regular" />}
               />
             </div>
             <div className="flex gap-2">
@@ -596,7 +582,7 @@ export const CouncilAssets = () => {
                 <label className="block text-sm font-medium text-secondary-700 mb-1">Purchase Cost *</label>
                 <Input
                   type="number"
-                  value={assetFormData.purchaseCost}
+                  value={assetFormData.purchaseCost?.toString() || ''}
                   onChange={(e) => setAssetFormData({ ...assetFormData, purchaseCost: parseFloat(e.target.value) })}
                   required
                 />

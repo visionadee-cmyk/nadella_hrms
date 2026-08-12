@@ -135,7 +135,7 @@ export const ContractProbation = ({ contract, probation, onNext, onPrev }: Contr
               label="Salary Amount *"
               name="salaryAmount"
               type="number"
-              value={contractData.salaryAmount}
+              value={contractData.salaryAmount?.toString() || ''}
               onChange={handleContractChange}
               placeholder="Enter salary"
               required
@@ -227,9 +227,8 @@ export const ContractProbation = ({ contract, probation, onNext, onPrev }: Contr
               label="Probation Period (Months)"
               name="probationPeriodMonths"
               type="number"
-              value={probationData.probationPeriodMonths}
+              value={probationData.probationPeriodMonths?.toString() || ''}
               onChange={handleProbationChange}
-              min="1"
               placeholder="e.g., 3"
             />
           </div>
